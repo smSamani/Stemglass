@@ -1,0 +1,30 @@
+name: macOS build
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Check manifests and scripts
+        run: |
+          python3 Tests/check.py
+          python3 -m py_compile Engine/*.py
+          for script in Engine/*.sh Tests/*.sh Tools/*.sh; do bash -n "$script"; done
+      - name: Compile and verify archive
+        run: |
+          Tools/package.sh
+          cd build
+          shasum -a 256 -c SHA256SUMS
+          ditto -x -k Stemglass-*-macOS-arm64.zip extracted
+          codesign --verify --deep --strict extracted/Stemglass.app

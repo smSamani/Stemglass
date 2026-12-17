@@ -1,0 +1,5 @@
+cd8548fd6a1345cfd0c51970919e15e7262cee954b6ff45bb016ed1364be38c5  models/mel-roformer-instv7n/config.json
+74397de5395ed372059b971d6398106f60d92373ada69b62e986e52c9697a5ba  models/mel-roformer-instv7n/model.safetensors
+2b55ae02dcfe9ac8454c41c5e235175512db7429ee7275bab4c4e566b3f80597  models/mel-roformer-zfturbo-vocals-v1/LICENSE
+d110ed4713b403d27e2ae6c7796b1a864576232de4a2070e9762108ca197caa6  models/mel-roformer-zfturbo-vocals-v1/config.json
+ef4aa052845a868cfaff93611477bd8f54d8081bc32f2742a9b3c738f0821191  models/mel-roformer-zfturbo-vocals-v1/model.safetensors
